@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💖 Valentine for Zumrad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #faf8fb;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        /* Floating Hearts Background */
+        .heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 2.5rem;
+            opacity: 0.5;
+            animation: float 8s infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0.5;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Main Container */
+        .container {
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            text-align: center;
+            animation: fadeIn 0.6s ease-in-out;
+            z-index: 10;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Page 1 */
+        #page1 {
+            background: #faf8fb;
+        }
+
+        #page1 h1 {
+            font-size: 3.2rem;
+            color: #c2185b;
+            margin-bottom: 4rem;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        /* Page 2 */
+        #page2 {
+            background: #faf8fb;
+        }
+
+        #page2 .message-container {
+            max-width: 550px;
+            padding: 3.5rem;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(194, 24, 91, 0.08);
+        }
+
+        #page2 h2 {
+            font-size: 1.8rem;
+            color: #c2185b;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        #page2 .typewriter {
+            font-size: 1.1rem;
+            color: #555;
+            line-height: 1.9;
+            text-align: center;
+            min-height: 280px;
+            font-weight: 300;
+        }
+
+        .highlight {
+            color: #c2185b;
+            font-weight: 500;
+        }
+
+        /* Page 3 */
+        #page3 {
+            background: #faf8fb;
+        }
+
+        #page3 .content {
+            max-width: 600px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        #page3 h2 {
+            font-size: 2.5rem;
+            color: #c2185b;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        #page3 .message {
+            font-size: 1.15rem;
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 3rem;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(194, 24, 91, 0.08);
+            font-weight: 300;
+        }
+
+        /* Page 4 */
+        #page4 {
+            background: #faf8fb;
+        }
+
+        #page4 .content {
+            max-width: 600px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        #page4 h2 {
+            font-size: 2.5rem;
+            color: #c2185b;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+
+        #page4 .message {
+            font-size: 1.15rem;
+            color: #555;
+            line-height: 1.9;
+            margin-bottom: 3rem;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(194, 24, 91, 0.08);
+            font-weight: 300;
+        }
+
+        /* Page 5 - Final */
+        #page5 {
+            background: #faf8fb;
+        }
+
+        #page5 .content {
+            max-width: 600px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        #page5 h2 {
+            font-size: 2.8rem;
+            color: #c2185b;
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        #page5 .final-message {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 2;
+            background: white;
+            padding: 3rem;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(194, 24, 91, 0.08);
+            font-weight: 300;
+        }
+
+        /* Buttons */
+        .button-group {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: nowrap;
+            margin-top: 2rem;
+        }
+
+        button {
+            padding: 0.95rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            box-shadow: 0 8px 25px rgba(194, 24, 91, 0.15);
+            letter-spacing: 0.3px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #c2185b 0%, #e91e63 100%);
+            color: white;
+            min-width: 140px;
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(194, 24, 91, 0.3);
+        }
+
+        .btn-yes:active {
+            transform: translateY(0);
+        }
+
+        .btn-no {
+            background: white;
+            color: #c2185b;
+            border: 2px solid #c2185b;
+            position: absolute;
+            min-width: 140px;
+            font-weight: 600;
+        }
+
+        .btn-no:hover {
+            background: white;
+        }
+
+        /* Pop-up Message */
+        .pop-message {
+            position: fixed;
+            top: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #c2185b;
+            color: white;
+            padding: 1.2rem 2rem;
+            border-radius: 15px;
+            font-size: 1.15rem;
+            font-weight: 500;
+            z-index: 1000;
+            animation: popIn 0.4s ease-out, popOut 0.4s ease-in 3.6s forwards;
+            max-width: 85%;
+            box-shadow: 0 12px 35px rgba(194, 24, 91, 0.3);
+            letter-spacing: 0.3px;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @keyframes popOut {
+            from {
+                opacity: 1;
+            }
+            to {
+                opacity: 0;
+                transform: translateX(-50%) translateY(-20px);
+            }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        /* Proceed Button */
+        .btn-proceed {
+            background: linear-gradient(135deg, #c2185b 0%, #e91e63 100%);
+            color: white;
+            margin-top: 2rem;
+            min-width: 180px;
+        }
+
+        .btn-proceed:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 35px rgba(194, 24, 91, 0.3);
+        }
+
+        .btn-proceed:active {
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            #page1 h1 {
+                font-size: 2.2rem;
+                margin-bottom: 3rem;
+            }
+
+            #page2 .message-container {
+                padding: 2.5rem;
+                max-width: 90%;
+                margin: 0 1rem;
+            }
+
+            #page2 .typewriter {
+                font-size: 1rem;
+                min-height: 250px;
+            }
+
+            button {
+                padding: 0.85rem 1.5rem;
+                font-size: 0.95rem;
+                min-width: 120px;
+            }
+
+            .button-group {
+                gap: 1rem;
+                flex-wrap: wrap;
+            }
+
+            #page3 h2, #page4 h2 {
+                font-size: 2rem;
+            }
+
+            #page3 .message, #page4 .message {
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Page 1: Valentine Question -->
+        <div class="page active" id="page1">
+            <h1>Will you be my Valentine, <span class="highlight">Zumrad</span>? 💕</h1>
+            <div class="button-group">
+                <button class="btn-yes" onclick="goToPage(2)">Yes 💖</button>
+                <button class="btn-no" id="noBtn1" onmouseenter="moveButton(this)" onmousedown="moveButton(this)">
+                    No 😢
+                </button>
+            </div>
+        </div>
+
+        <!-- Page 2: Sweet Message -->
+        <div class="page" id="page2">
+            <div class="message-container">
+                <h2>Yay! I knew it, <span class="highlight">Zumrad</span> 😌💖</h2>
+                <div class="typewriter" id="typewriter"></div>
+                <button class="btn-proceed" onclick="goToPage(3)">Please proceed 😏</button>
+            </div>
+        </div>
+
+        <!-- Page 3: Movie Date Proposal -->
+        <div class="page" id="page3">
+            <div class="content">
+                <h2>Since you said yes… 😌</h2>
+                <div class="message">
+                    <p>So that means we're officially doing this properly.</p>
+                    <p>You've been watching movies without me. We not gonna let that happen again 🤨</p>
+                    <p style="margin-top: 1.5rem;">😏</p>
+                    <p style="margin-top: 1.5rem;">How about an online movie night date?</p>
+                    <p>You get your snacks 🍿</p>
+                    <p>I'll get mine 🍫</p>
+                    <p>And we watch it together.</p>
+                </div>
+                <div class="button-group">
+                    <button class="btn-yes" onclick="goToPage(4)">Yes of course 😌💖</button>
+                    <button class="btn-no" id="noBtn3" onmouseenter="moveButton(this)" onmousedown="moveButton(this)">
+                        No 😒
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 4: Consequences -->
+        <div class="page" id="page4">
+            <div class="content">
+                <h2>Terms and Conditions</h2>
+                <p style="font-size: 1.1rem; color: #c2185b; margin-bottom: 1.5rem;">yes, it comes with consequences 😌</p>
+                <div class="message">
+                    <p>For this movie night…</p>
+                    <p style="margin-top: 1.5rem;">You have to turn on your microphone 🎤</p>
+                    <p>And your camera 📷</p>
+                    <p style="margin-top: 1.5rem;">No hiding. No excuses.</p>
+                </div>
+                <div class="button-group">
+                    <button class="btn-yes" onclick="goToPage(5)">Yes, of course yes 😌</button>
+                    <button class="btn-yes" onclick="goToPage(5)">Why would I not do that? 💖</button>
+                    <button class="btn-no" id="noBtn4" onmouseenter="moveButton(this)" onmousedown="moveButton(this)">
+                        Toshingizni tering 😤
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Page 5: Final Confirmation -->
+        <div class="page" id="page5">
+            <div class="content">
+                <h2>Perfect 😌</h2>
+                <div class="final-message">
+                    <p>You really thought you had a choice huh? 😏</p>
+                    <p style="margin-top: 2rem;">But anyways…</p>
+                    <p style="margin-top: 2rem; font-size: 1.6rem;">I'll tell you the time and the movie name soon ⏰</p>
+                    <p style="margin-top: 2rem;">Get ready sweetheart 😌💕</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let noButtonClickCount1 = 0;
+        let noButtonClickCount3 = 0;
+        let noButtonClickCount4 = 0;
+        let audioContext = null;
+        
+        const messageText = `I know we don't really celebrate Valentine's like that…🤨
+
+But honestly, every day should feel like Valentine's for us 😉
+
+I just wanted to do something small to put a smile on your face 🤗😊
+
+You are such a little Cutie patootie with an amazing soul..
+I love that about you 🫠❤️
+
+Happy Valentine's Day 💕`;
+
+        // Initialize Audio Context
+        function initAudioContext() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+            return audioContext;
+        }
+
+        // Typewriter Effect
+        function typeWriter(text, element, speed = 50) {
+            let index = 0;
+            element.innerHTML = '';
+            
+            function type() {
+                if (index < text.length) {
+                    element.innerHTML += text.charAt(index);
+                    index++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Move Button
+        function moveButton(btn) {
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+
+            // Play sound on button move
+            playSound();
+
+            // Track which button and increment counter
+            if (btn.id === 'noBtn1') {
+                noButtonClickCount1++;
+                if (noButtonClickCount1 === 3) {
+                    showPopMessage('Stop playing with me…be a good girl 😏', 4000);
+                } else if (noButtonClickCount1 > 3) {
+                    showPopMessage('Stop playing with me…be a good girl 😏', 4000);
+                }
+            } else if (btn.id === 'noBtn3') {
+                noButtonClickCount3++;
+                if (noButtonClickCount3 === 3) {
+                    showPopMessage('Qimmatxon asabdi buzmang unaqa. Aqlli qiz bo\'linchi bir 🫠', 4000);
+                } else if (noButtonClickCount3 > 3) {
+                    showPopMessage('Qimmatxon asabdi buzmang unaqa. Aqlli qiz bo\'linchi bir 🫠', 4000);
+                }
+            } else if (btn.id === 'noBtn4') {
+                noButtonClickCount4++;
+                if (noButtonClickCount4 === 3) {
+                    showPopMessage('You are wasting time babygirl 😒', 4000);
+                } else if (noButtonClickCount4 > 3) {
+                    showPopMessage('You are wasting time babygirl 😒', 4000);
+                }
+            }
+        }
+
+        // Show Pop-up Message
+        function showPopMessage(message, duration = 3000) {
+            const existing = document.querySelector('.pop-message');
+            if (existing) existing.remove();
+
+            const popMsg = document.createElement('div');
+            popMsg.className = 'pop-message';
+            popMsg.textContent = message;
+            document.body.appendChild(popMsg);
+
+            setTimeout(() => popMsg.remove(), duration);
+        }
+
+        // Play Sound
+        function playSound() {
+            try {
+                const ctx = initAudioContext();
+                const oscillator = ctx.createOscillator();
+                const gain = ctx.createGain();
+
+                oscillator.connect(gain);
+                gain.connect(ctx.destination);
+
+                oscillator.frequency.value = 800;
+                oscillator.type = 'sine';
+
+                gain.gain.setValueAtTime(0.3, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.1);
+
+                oscillator.start(ctx.currentTime);
+                oscillator.stop(ctx.currentTime + 0.1);
+            } catch (e) {
+                console.error('Sound error:', e);
+            }
+        }
+
+        // Play Celebration Sound (higher pitched, more festive)
+        function playCelebrationSound() {
+            try {
+                const ctx = initAudioContext();
+                
+                // First beep
+                const osc1 = ctx.createOscillator();
+                const gain1 = ctx.createGain();
+                osc1.connect(gain1);
+                gain1.connect(ctx.destination);
+                osc1.frequency.value = 1000;
+                gain1.gain.setValueAtTime(0.2, ctx.currentTime);
+                gain1.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.15);
+                osc1.start(ctx.currentTime);
+                osc1.stop(ctx.currentTime + 0.15);
+
+                // Second beep
+                const osc2 = ctx.createOscillator();
+                const gain2 = ctx.createGain();
+                osc2.connect(gain2);
+                gain2.connect(ctx.destination);
+                osc2.frequency.value = 1200;
+                gain2.gain.setValueAtTime(0.2, ctx.currentTime + 0.1);
+                gain2.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.25);
+                osc2.start(ctx.currentTime + 0.1);
+                osc2.stop(ctx.currentTime + 0.25);
+            } catch (e) {
+                console.error('Celebration sound error:', e);
+            }
+        }
+
+        // Confetti
+        function createConfetti() {
+            const colors = ['#c2185b', '#e91e63', '#f06292', '#f48fb1'];
+            
+            for (let i = 0; i < 80; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.width = Math.random() * 8 + 5 + 'px';
+                confetti.style.height = confetti.style.width;
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = '50%';
+                confetti.style.animation = `fall ${2 + Math.random() * 1.5}s linear forwards`;
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3500);
+            }
+
+            // Add CSS animation if not exists
+            if (!document.getElementById('confetti-style')) {
+                const style = document.createElement('style');
+                style.id = 'confetti-style';
+                style.innerHTML = `
+                    @keyframes fall {
+                        to {
+                            transform: translateY(100vh) rotate(360deg);
+                            opacity: 0;
+                        }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+
+            // Play celebration sound
+            playCelebrationSound();
+        }
+
+        // Create Floating Hearts
+        function createFloatingHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '💕';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (8 + Math.random() * 4) + 's';
+                document.body.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 12000);
+            }, 2000);
+        }
+
+        // Go to Page
+        function goToPage(pageNum) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Show target page
+            document.getElementById('page' + pageNum).classList.add('active');
+
+            // Trigger confetti and celebration sound on Yes clicks
+            createConfetti();
+
+            // Start typewriter on page 2
+            if (pageNum === 2) {
+                setTimeout(() => {
+                    typeWriter(messageText, document.getElementById('typewriter'), 40);
+                }, 500);
+            }
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Reset No button positions when changing pages
+        function resetNoButtons() {
+            const noButtons = document.querySelectorAll('.btn-no');
+            noButtons.forEach(btn => {
+                btn.style.position = 'relative';
+                btn.style.left = 'auto';
+                btn.style.top = 'auto';
+            });
+        }
+
+        // Initialize floating hearts on load
+        window.addEventListener('load', () => {
+            createFloatingHearts();
+        });
+    </script>
+</body>
+</html>
